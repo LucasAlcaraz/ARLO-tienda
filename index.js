@@ -5,21 +5,18 @@ const cont = document.getElementById("productos");
 const buscador = document.getElementById("buscador");
 
 let lista = [];
-
 const snap = await getDocs(collection(db, "productos"));
 
-snap.forEach(doc => {
-  lista.push({id: doc.id, ...doc.data()});
-});
+snap.forEach(doc => lista.push({id:doc.id,...doc.data()}));
 
 function render(data){
-  cont.innerHTML = "";
-  data.forEach(p => {
-    cont.innerHTML += `
+  cont.innerHTML="";
+  data.forEach(p=>{
+    cont.innerHTML+=`
     <div class="card" onclick="location.href='producto.html?id=${p.id}'">
       <img src="${p.imagen}">
       <h3>${p.nombre}</h3>
-      <p>$${p.precio}</p>
+      <p class="precio">$${p.precio}</p>
     </div>`;
   });
 }
@@ -27,6 +24,5 @@ function render(data){
 render(lista);
 
 buscador.addEventListener("input", ()=>{
-  const f = lista.filter(p => p.nombre.toLowerCase().includes(buscador.value.toLowerCase()));
-  render(f);
+  render(lista.filter(p=>p.nombre.toLowerCase().includes(buscador.value.toLowerCase())));
 });
